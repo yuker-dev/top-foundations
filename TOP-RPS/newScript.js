@@ -14,24 +14,21 @@ const scissorsBtn = document.querySelector("#scissors")
 // Human choice
 function getHumanChoice() {
     rockBtn.addEventListener("click", (e) => {
-        intHumanChoice = 1;
         humanChoice = "Rock"
-        console.log(intHumanChoice)
         console.log(humanChoice)
+        return humanChoice
     })
 
     paperBtn.addEventListener("click", (e) => {
-        intHumanChoice = 2;
         humanChoice = "Paper"
-        console.log(intHumanChoice)
         console.log(humanChoice)
+        return humanChoice
     })
 
     scissorsBtn.addEventListener("click", (e) => {
-        intHumanChoice = 3;
         humanChoice = "Scissors"
-        console.log(intHumanChoice)
         console.log(humanChoice)
+        return humanChoice
     })
 }
 
@@ -68,3 +65,8 @@ if ((x == 1 && y == 2) || (x == 2 && y == 3) || (x == 3 && y == 1)) {
 }
 }
 
+function playGame() {
+
+}
+
+getHumanChoice()
