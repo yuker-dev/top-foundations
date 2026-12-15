@@ -71,4 +71,29 @@ function playGame() {
     }
   }
 
+  for (let nbrRound = 0; nbrRound < 5; nbrRound++) {
+    let intHumanChoice = getHumanChoice();
+    let intComputerChoice = getComputerChoice();
+    computerChoice = converter(intComputerChoice, computerChoice);
+    humanChoice = converter(intHumanChoice, humanChoice);
+
+    playRound(intHumanChoice, intComputerChoice);
+
+    console.log(humanChoice);
+    console.log(computerChoice);
+  }
+
+  if (humanScore > computerScore) {
+    console.log(
+      "You won the game! ( " + humanScore + " to " + computerScore + " )",
+    );
+  } else if (humanScore < computerScore) {
+    console.log(
+      "You lost this game :( . ( " + computerScore + " to " + humanScore + " )",
+    );
+  } else {
+    console.log("It's a tie! ( " + humanScore + " to " + computerScore + " )");
+  }
+}
+
 playGame();
