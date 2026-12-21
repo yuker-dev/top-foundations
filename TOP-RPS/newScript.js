@@ -32,41 +32,23 @@ function getHumanChoice() {
     })
 }
 
+// Converter
+function convert(int, choice) {
+    if (int = 1) {return choice = "Rock"}
+    else if (int = 2) {return choice = "Paper"}
+    else if (int = 3) {return choice = "Scissors"}
+}
+
 // Robot choice
 function getComputerChoice() {
   intComputerChoice = Math.floor(Math.random() * 3 + 1)
   console.log(intComputerChoice)
 }
 
-function playRound(x, y) {
-if ((x == 1 && y == 2) || (x == 2 && y == 3) || (x == 3 && y == 1)) {
-    computerScore += 1;
-    console.log(
-    "You lost this round! " +
-        computerChoice +
-        " beats " +
-        humanChoice +
-        " .",
-    );
-    return;
-} else if ((x == 1 && y == 3) || (x == 2 && y == 1) || (x == 3 && y == 2)) {
-    humanScore += 1;
-    console.log(
-    "You won this round! " +
-        humanChoice +
-        " beats " +
-        computerChoice +
-        " .",
-    );
-    return;
-} else {
-    console.log("It's a tie!");
-    return;
-}
-}
-
-function playGame() {
+function playRound(human, computer) {
 
 }
+
+
 
 getHumanChoice()
