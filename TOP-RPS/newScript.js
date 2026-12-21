@@ -3,6 +3,8 @@ let computerChoice = "";
 let humanChoice = "";
 let intComputerChoice = 0;
 let intHumanChoice = 0;
+let computerScore = 0
+let humanScore = 0
 const rockBtn = document.querySelector("#rock")
 const paperBtn = document.querySelector("#paper")
 const scissorsBtn = document.querySelector("#scissors")
@@ -48,10 +50,5 @@ function getComputerChoice() {
 }
 
 function playRound(human, computer) {
-
+    
 }
-
-
-
-getHumanChoice()
-getComputerChoice()
