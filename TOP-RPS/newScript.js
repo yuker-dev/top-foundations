@@ -6,6 +6,8 @@ let humanScore = 0;
 const rockBtn = document.querySelector("#rock");
 const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
+const humanScoreSpan = document.querySelector("#human");
+const computerScoreSpan = document.querySelector("#computer")
 
 // Array Pair
 const rule = [
@@ -70,6 +72,8 @@ function playRound(human, computer) {
         console.log("The computer wins...", humanScore, "to", computerScore);
 	}
 	checkWinner(humanScore, computerScore);
+	humanScoreSpan.textContent = humanScore
+	computerScoreSpan.textContent = computerScore
 }
 
 rockBtn.addEventListener("click", () => playRound("Rock", getComputerChoice()))
