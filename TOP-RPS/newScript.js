@@ -1,8 +1,6 @@
 // Inital variables
 let computerChoice = "";
 let humanChoice = "";
-let intComputerChoice = 0;
-let intHumanChoice = 0;
 let computerScore = 0;
 let humanScore = 0;
 const rockBtn = document.querySelector("#rock");
@@ -10,32 +8,15 @@ const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
 
 // Array Pair
-const rule = [["Rock", "Scissors"][("Scissors", "Paper")][("Paper", "Rock")]];
+const rule = [
+	["Rock", "Scissors"],
+	["Scissors", "Paper"],
+	["Paper", "Rock"],
+];
 
 // 1 = Rock
 // 2 = Paper
 // 3- = Scissors
-
-// Human choice
-function getHumanChoice() {
-	rockBtn.addEventListener("click", (e) => {
-		humanChoice = "Rock";
-		console.log(humanChoice);
-		return humanChoice;
-	});
-
-	paperBtn.addEventListener("click", (e) => {
-		humanChoice = "Paper";
-		console.log(humanChoice);
-		return humanChoice;
-	});
-
-	scissorsBtn.addEventListener("click", (e) => {
-		humanChoice = "Scissors";
-		console.log(humanChoice);
-		return humanChoice;
-	});
-}
 
 // Converter
 function convert(int) {
@@ -51,23 +32,46 @@ function convert(int) {
 // Robot choice
 function getComputerChoice() {
 	intComputerChoice = Math.floor(Math.random() * 3 + 1);
-	computerChoice = convert(intComputerChoice);
-	console.log(intComputerChoice);
-	console.log(computerChoice);
+	return computerChoice = convert(intComputerChoice);
 }
 
+// Check winner function
+function checkWinner(human, computer) {
+	if (human >= 5) {
+		console.log("YOU WIN THE GAME! ");
+        humanScore = 0
+        computerScore = 0
+        return
+	}
+	if (computer >= 5) {
+		console.log("You lost the game...");
+        humanScore = 0
+        computerScore = 0
+        return
+	}
+}
+
+// Play round logic
 function playRound(human, computer) {
+	let beforeHumanScore = humanScore;
+    console.log("You:", human, "| Computer:", computer);
 	if (human === computer) {
 		return console.log("It's a tie!");
 	}
 
 	for (let i = 0; i < rule.length; i++) {
 		if (human === rule[i][0] && computer === rule[i][1]) {
-			console.log("You win!");
-			return (humanScore += 1);
+			humanScore += 1;
+            console.log("You win!", humanScore, "to", computerScore);
 		}
 	}
-
-	console.log("The computer wins...");
-	return (computerScore += 1);
+	if ((beforeHumanScore == humanScore)) {
+		computerScore += 1;
+        console.log("The computer wins...", humanScore, "to", computerScore);
+	}
+	checkWinner(humanScore, computerScore);
 }
+
+rockBtn.addEventListener("click", () => playRound("Rock", getComputerChoice()))
+paperBtn.addEventListener("click", () => playRound("Paper", getComputerChoice()))
+scissorsBtn.addEventListener("click", () => playRound("Scissors", getComputerChoice()))
