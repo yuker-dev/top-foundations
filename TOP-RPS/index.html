@@ -1,43 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-</head>
-<body>
-    <header>
-        <h1>Rock Paper Scissors</h1>
-    </header>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+		/>
+		<link rel="stylesheet" href="style.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<header>
+			<h1>Rock Paper Scissors</h1>
+		</header>
 
-    <main>
-        <div class="score">
-            <h2><span class="human" id="human">0</span> VS <span class="computer" id="computer">0</span></h2>
-        </div>
-        <div class="buttons" id="buttons">
-            <div class="choices">
-                <button class="choice button" id="rock">Rock <i class="fa-solid fa-hand-back-fist icon"></i></button>
-                <button class="choice button" id="paper">Paper <i class="fa-regular fa-note-sticky icon"></i></button>
-                <button class="choice button" id="scissors">Scissors <i class="fa-solid fa-hand-scissors icon"></i></button>
-            </div>
-            <div class="reset" id="reset">
+		<main>
+			<div class="score">
+				<h2>
+					<span class="human" id="human">0</span> VS
+					<span class="computer" id="computer">0</span>
+				</h2>
+			</div>
+			<div class="buttons" id="buttons">
+				<div class="choices">
+					<button class="choice button" id="rock">
+						Rock <i class="fa-solid fa-hand-back-fist icon"></i>
+					</button>
+					<button class="choice button" id="paper">
+						Paper <i class="fa-regular fa-note-sticky icon"></i>
+					</button>
+					<button class="choice button" id="scissors">
+						Scissors <i class="fa-solid fa-hand-scissors icon"></i>
+					</button>
+				</div>
+				<div class="reset" id="reset"></div>
+			</div>
 
-            </div>
-        </div>
-
-        <div class="logsHeader" id="logsHeader">
-            <h3>Result of each round!</h3>
-            <div class="logs" id="logs">
-
-            </div>
-        </div>
-
-    </main>
-    <script src="newScript.js"></script>
-</body>
+			<div class="logsHeader" id="logsHeader">
+				<h3>Result of each round!</h3>
+				<div class="logs" id="logs"></div>
+			</div>
+		</main>
+		<script src="newScript.js"></script>
+	</body>
 </html>
