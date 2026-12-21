@@ -1,0 +1,54 @@
+body {
+	font-family: "Bebas Neue", "sans-serif";
+	color: #fff;
+	background-color: #0f172a;
+}
+
+header {
+	display: flex;
+	justify-content: center;
+}
+
+header h1 {
+    margin-top: 50px;
+	font-size: 4rem;
+}
+.score {
+	display: flex;
+	justify-content: center;
+    align-items: center;
+	font-size: 2rem;
+}
+
+.score span {
+    font-size: 5rem;
+    margin: 10px;
+}
+
+.score .human {
+    color: #22c55e;
+}
+
+.score .computer {
+    color: #ef4444;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.button {
+    padding: 10px;
+    border-radius: 10px;
+    border: solid 1px #000;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.button:hover {
+    background-color: #facc15;
+}
