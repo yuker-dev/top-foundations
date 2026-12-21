@@ -43,12 +43,28 @@ header h1 {
 .button {
     padding: 10px;
     border-radius: 10px;
-    border: solid 1px #000;
+    border: solid 3px #facc15;
     font-size: 1rem;
     background-color: #fff;
-    transition: background-color 0.2s ease-in-out;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
 }
 
 .button:hover {
+    border-color: #fff;
     background-color: #facc15;
+}
+
+.logs {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logs h3 {
+    font-size: 2rem;
+}
+
+.log {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
 }

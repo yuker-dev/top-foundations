@@ -8,6 +8,7 @@ const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
 const humanScoreSpan = document.querySelector("#human");
 const computerScoreSpan = document.querySelector("#computer")
+const logsDiv = document.querySelector("#logs")
 
 // Array Pair
 const rule = [
@@ -19,6 +20,24 @@ const rule = [
 // 1 = Rock
 // 2 = Paper
 // 3- = Scissors
+
+// Create element function
+
+function createLog(content, color, element) {
+	const log = document.createElement(element)
+	log.textContent = content
+	log.classList.add("log")
+	log.style.color = color
+	logsDiv.append(log)
+}
+
+// Reset function 
+
+function resetGame() {
+	const rstBtn = document.createElement("button")
+	rstBtn.textContent = "Play again!"
+	rstBtn.classList.add("button")
+}
 
 // Converter
 function convert(int) {
@@ -40,15 +59,18 @@ function getComputerChoice() {
 // Check winner function
 function checkWinner(human, computer) {
 	if (human >= 5) {
-		console.log("YOU WIN THE GAME! ");
-        humanScore = 0
-        computerScore = 0
+		createLog("YOU WON THE GAME!", "#fff", "h3")
+		rockBtn.disabled = true
+		paperBtn.disabled = true
+		scissorsBtn.disabled = true
         return
 	}
 	if (computer >= 5) {
+		createLog("You lost the game", "#fff", "h3")
 		console.log("You lost the game...");
-        humanScore = 0
-        computerScore = 0
+		rockBtn.disabled = true
+		paperBtn.disabled = true
+		scissorsBtn.disabled = true
         return
 	}
 }
@@ -58,18 +80,18 @@ function playRound(human, computer) {
 	let beforeHumanScore = humanScore;
     console.log("You:", human, "| Computer:", computer);
 	if (human === computer) {
-		return console.log("It's a tie!");
+		return createLog(`It's a tie! ${human}, is the same as, ${computerChoice}`, "#9ca3af", "p");
 	}
 
 	for (let i = 0; i < rule.length; i++) {
 		if (human === rule[i][0] && computer === rule[i][1]) {
 			humanScore += 1;
-            console.log("You win!", humanScore, "to", computerScore);
+			createLog(`You win! ${human}, beats ${computer}`, "#22c55e", "p");
 		}
 	}
 	if ((beforeHumanScore == humanScore)) {
 		computerScore += 1;
-        console.log("The computer wins...", humanScore, "to", computerScore);
+		createLog(`The computer wins. ${human}, "loses to", ${computer}`, "#ef4444", "p")
 	}
 	checkWinner(humanScore, computerScore);
 	humanScoreSpan.textContent = humanScore
