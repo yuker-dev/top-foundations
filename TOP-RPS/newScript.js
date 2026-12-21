@@ -33,16 +33,18 @@ function getHumanChoice() {
 }
 
 // Converter
-function convert(int, choice) {
-    if (int = 1) {return choice = "Rock"}
-    else if (int = 2) {return choice = "Paper"}
-    else if (int = 3) {return choice = "Scissors"}
+function convert(int) {
+    if (int == 1) {return choice = "Rock"}
+    else if (int == 2) {return choice = "Paper"}
+    else if (int == 3) {return choice = "Scissors"}
 }
 
 // Robot choice
 function getComputerChoice() {
   intComputerChoice = Math.floor(Math.random() * 3 + 1)
+  computerChoice = convert(intComputerChoice)
   console.log(intComputerChoice)
+  console.log(computerChoice)
 }
 
 function playRound(human, computer) {
@@ -52,3 +54,4 @@ function playRound(human, computer) {
 
 
 getHumanChoice()
+getComputerChoice()
