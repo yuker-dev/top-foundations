@@ -3,12 +3,14 @@ let computerChoice = "";
 let humanChoice = "";
 let computerScore = 0;
 let humanScore = 0;
+const btnDiv = document.querySelector("#buttons")
 const rockBtn = document.querySelector("#rock");
 const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
 const humanScoreSpan = document.querySelector("#human");
 const computerScoreSpan = document.querySelector("#computer")
 const logsDiv = document.querySelector("#logs")
+const rstDiv = document.querySelector("#reset")
 
 // Array Pair
 const rule = [
@@ -37,6 +39,21 @@ function resetGame() {
 	const rstBtn = document.createElement("button")
 	rstBtn.textContent = "Play again!"
 	rstBtn.classList.add("button")
+	rstDiv.appendChild(rstBtn)
+
+	rstBtn.addEventListener("click", () => {logsDiv.replaceChildren()
+		rstDiv.replaceChildren()
+		rockBtn.disabled = false
+		paperBtn.disabled = false
+		scissorsBtn.disabled = false
+		humanScore = 0
+		computerScore = 0
+		humanScoreSpan.textContent = humanScore
+		computerScoreSpan.textContent = computerScore
+	})
+
+
+
 }
 
 // Converter
@@ -52,7 +69,7 @@ function convert(int) {
 
 // Robot choice
 function getComputerChoice() {
-	intComputerChoice = Math.floor(Math.random() * 3 + 1);
+	const intComputerChoice = Math.floor(Math.random() * 3 + 1);
 	return computerChoice = convert(intComputerChoice);
 }
 
@@ -63,6 +80,7 @@ function checkWinner(human, computer) {
 		rockBtn.disabled = true
 		paperBtn.disabled = true
 		scissorsBtn.disabled = true
+		resetGame()
         return
 	}
 	if (computer >= 5) {
@@ -71,6 +89,7 @@ function checkWinner(human, computer) {
 		rockBtn.disabled = true
 		paperBtn.disabled = true
 		scissorsBtn.disabled = true
+		resetGame()
         return
 	}
 }
@@ -80,7 +99,7 @@ function playRound(human, computer) {
 	let beforeHumanScore = humanScore;
     console.log("You:", human, "| Computer:", computer);
 	if (human === computer) {
-		return createLog(`It's a tie! ${human}, is the same as, ${computerChoice}`, "#9ca3af", "p");
+		return createLog(`It's a tie! ${human}, is the same as, ${computer}`, "#9ca3af", "p");
 	}
 
 	for (let i = 0; i < rule.length; i++) {
@@ -91,7 +110,7 @@ function playRound(human, computer) {
 	}
 	if ((beforeHumanScore == humanScore)) {
 		computerScore += 1;
-		createLog(`The computer wins. ${human}, "loses to", ${computer}`, "#ef4444", "p")
+		createLog(`The computer wins. ${human}, loses to, ${computer}`, "#ef4444", "p")
 	}
 	checkWinner(humanScore, computerScore);
 	humanScoreSpan.textContent = humanScore

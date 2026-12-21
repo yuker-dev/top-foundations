@@ -1,5 +1,5 @@
 body {
-	font-family: "Bebas Neue", "sans-serif";
+	font-family: "Bebas Neue", sans-serif;
 	color: #fff;
 	background-color: #0f172a;
 }
@@ -35,9 +35,19 @@ header h1 {
 
 .buttons {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 25px;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.buttons .choices {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.choices {
+    display: flex;
+    gap: 20px;
 }
 
 .button {
@@ -49,9 +59,24 @@ header h1 {
     transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
 }
 
+.choices button {
+    min-width: 110px;
+}
+
 .button:hover {
     border-color: #fff;
     background-color: #facc15;
+}
+
+.buttons .reset {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.reset button{
+    padding: 15px;
 }
 
 .logs {
@@ -61,10 +86,13 @@ header h1 {
     align-items: center;
 }
 
-.logs h3 {
+.logsHeader h3 {
+    display:flex;
+    justify-content: center;
+    align-items: center;
     font-size: 2rem;
 }
 
 .log {
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
