@@ -7,6 +7,7 @@ body {
 header {
 	display: flex;
 	justify-content: center;
+	align-items: center;
 }
 
 header h1 {
@@ -97,4 +98,10 @@ header h1 {
 
 .log {
 	font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+}
+
+footer {
+	display: flex;
+	justify-content: center;
+	align-items: end;
 }
