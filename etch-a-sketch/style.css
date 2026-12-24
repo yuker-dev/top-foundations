@@ -1,13 +1,13 @@
 * {
-    background-color: dimgrey;
+	background-color: dimgrey;
 }
 
 .container {
-    display: flex;
-    gap: 10px;
+	display: flex;
+	gap: 10px;
 }
 .square {
-    width: 100px;
-    height: 100px;
-    background-color: brown;
+	width: 100px;
+	height: 100px;
+	background-color: brown;
 }
