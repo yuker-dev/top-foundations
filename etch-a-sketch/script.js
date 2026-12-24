@@ -10,8 +10,11 @@ createGrid(gridSize);
 promptBtn.addEventListener("click", () => {
 	container.replaceChildren();
 	perSide = prompt("How many squares would you like per side?");
+	let squareSize = 960/perSide
 	gridSize = perSide * perSide;
 	createGrid(gridSize);
+	square.style.width = `${squareSize}px`
+	square.style.height = `${squareSize}px`
 });
 
 // Create square function
