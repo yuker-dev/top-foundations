@@ -1,5 +1,7 @@
 // Variables
 const container = document.querySelector("#container");
+let perSide = 16
+let gridSize = perSide * perSide
 
 // Create square function
 function createSquare() {
@@ -8,7 +10,7 @@ function createSquare() {
 	container.append(square);
 }
 
-for (let i = 0; i < 16; i++) {
+for (let i = 0; i < gridSize; i++) {
 	createSquare();
 	console.log(`Div number: ${i}`);
 }
